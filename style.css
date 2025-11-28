@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #02020f, #000000 80%);
+    height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 70% 80%, white, transparent),
+        radial-gradient(2px 2px at 60% 20%, white, transparent),
+        radial-gradient(1px 1px at 85% 40%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, white, transparent),
+        radial-gradient(1px 1px at 40% 50%, white, transparent);
+    opacity: 0.7;
+    animation: stars 6s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-25px); }
+}
+
+.space {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.planet {
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    box-shadow: 0 0 30px rgba(255,255,255,0.4);
+}
+
+.earth {
+    width: 200px;
+    height: 200px;
+    bottom: 40px;
+    left: 40px;
+}
+
+.mars {
+    width: 90px;
+    height: 90px;
+    position: absolute;
+    top: -45px;
+    left: -45px;
+}
+
+.orbit {
+    width: 320px;
+    height: 320px;
+    position: absolute;
+    top: 140px;
+    left: 350px;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.rocket {
+    width: 80px;
+    position: absolute;
+    bottom: -120px;
+    left: 70%;
+    animation: fly 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px #ff7320);
+}
+
+@keyframes fly {
+    0%   { transform: translateY(0) rotate(-8deg); }
+    50%  { transform: translateY(-650px) rotate(8deg); }
+    100% { transform: translateY(0) rotate(-8deg); }
+}
